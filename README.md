@@ -102,3 +102,8 @@ Browser demo diuji untuk login, pemisahan menu Admin/Kasir, ganti akun, shift da
 
 ### Pembaruan template nota WhatsApp
 Nota mengikuti format faktur elektronik: outlet/alamat/kontak, kasir shift, nomor nota, tanggal dan jam WIB, rincian qty/satuan/harga, subtotal, diskon, total, pembayaran, kembalian dan status. Pratinjau tersedia pada detail nota. Nomor antrean ditampilkan hanya jika ada dalam transaksi. Tidak ada tautan faktur yang diklaim tersedia. Pembaruan ini hanya frontend; tidak perlu redeploy Apps Script.
+
+
+### Pembaruan performa 2.1
+
+Pembaruan lokal 7 Desember 2026: login beserta data awal dalam satu respons, respons perubahan setelah simpan, penulisan per baris, pembacaan sesuai aksi, lock hanya untuk perubahan, dan riwayat transaksi berdasarkan tanggal dengan halaman 50 catatan. Backend harus dideploy ulang; lihat [PANDUAN-PERFORMA.md](PANDUAN-PERFORMA.md). Kode backend di repository tetap harus dipasang dan dideploy ulang pada Google Apps Script oleh pemilik.

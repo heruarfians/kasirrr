@@ -71,7 +71,7 @@ function checkout(db,q,u,ctx){
  if(q.method==='QRIS'&&!q.qrisConfirmed)fail('Periksa QRIS masuk lalu konfirmasi');
  if(q.method==='Hutang'&&!a.customer)fail('Pilih pelanggan untuk transaksi hutang');
  const cash=q.method==='Tunai'?number(q.cash,'Uang diterima'):q.method==='Hutang'?0:a.total;if(q.method==='Tunai'&&cash<a.total)fail('Uang tunai kurang');
- const id=ctx.id(),tx={timestamp:ctx.now,txId:id,invoice:shortId(db,'transaksi','T'),tanggal:ctx.today,pelanggan_id:q.customerId||'',meja_id:q.tableId||'',subtotal:a.subtotal,diskon:a.diskon,total:a.total,metode_bayar:q.method,status:q.method==='Hutang'?'Hutang':'Lunas',shift_id:s.shift_id,bayar:cash,kembalian:q.method==='Tunai'?cash-a.total:0,outletId:u.outletId,userId:u.id,hpp:a.hpp,promo_id:q.promoId||'',points_used:a.points,point_discount:a.pointDiscount,cash_received:q.method==='Hutang'?0:a.total,hpp_known:a.hppKnown};
+ const id=ctx.id(),tx={timestamp:ctx.now,txId:id,invoice:ctx.invoice||shortId(db,'transaksi','T'),tanggal:ctx.today,pelanggan_id:q.customerId||'',meja_id:q.tableId||'',subtotal:a.subtotal,diskon:a.diskon,total:a.total,metode_bayar:q.method,status:q.method==='Hutang'?'Hutang':'Lunas',shift_id:s.shift_id,bayar:cash,kembalian:q.method==='Tunai'?cash-a.total:0,outletId:u.outletId,userId:u.id,hpp:a.hpp,promo_id:q.promoId||'',points_used:a.points,point_discount:a.pointDiscount,cash_received:q.method==='Hutang'?0:a.total,hpp_known:a.hppKnown};
  // Schema keeps an explicit cost-completeness flag for reporting.
  db.transaksi.push(tx);a.items.forEach(i=>{db.detail_transaksi.push({...i,id:ctx.id(),txId:id,outletId:u.outletId});own(db,'products',i.productId,u).stok-=i.qty});
  Object.entries(a.needs).forEach(([id,n])=>own(db,'bahan',id,u).stok-=n);
