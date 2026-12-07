@@ -13,3 +13,11 @@ run("user=demoDB.Users[2];refreshDemo();enter()");assert.ok(!el('#nav').innerHTM
 run("navigate('Pengaturan')");assert.ok(el('#pageTitle').textContent==='Kasir');
 run("lockScreen()");assert.equal(el('#application').hidden,true);assert.equal(el('#loginScreen').hidden,false);
 console.log('PASS UI: login gate, 20 menu renders, user edit/outlet/status dropdowns, restricted navigation and account switch');
+(async()=>{
+ run("isDemo=false;user=makeDemo().Users[0];db=makeDemo();var calls=[];api=async(action,payload)=>{calls.push(action);return {result:{id:'M1'},user:POS.publicUser(user),patch:{meja:{upsert:[{id:'M1',status:'Terisi'}],remove:['M2']}}}};");
+ await run("mutate('save',{table:'meja',record:{id:'M1'}})");assert.equal(run('calls.length'),1);assert.equal(run('db.meja.find(r=>r.id===\"M1\").status'),'Terisi');assert.equal(run('db.meja.some(r=>r.id===\"M2\")'),false);
+ context.FormData=class extends Map{constructor(){super([['id','Admin'],['password','test-only']])}};
+ run("calls=[];endpoint='https://script.google.com/macros/s/test/exec';api=async(action)=>{calls.push(action);return {token:'test',...POS.view(makeDemo(),makeDemo().Users[0])}};");
+ await listeners.submit({target:{dataset:{form:'login'},querySelector:()=>({disabled:false}),reset(){}},preventDefault(){}});assert.equal(run('calls.join()'),'login');assert.equal(el('#application').hidden,false);
+ console.log('PASS frontend performance: one login request, one mutation request, merges updates/deletions without refetch');
+})().catch(e=>{console.error(e);process.exitCode=1});
